@@ -189,7 +189,7 @@ export class Sp1TeeStubStack extends cdk.Stack {
         // instead of running an enclave.
         //
         // Conditions are ANDed: `/signers` path AND the SDK's normal
-        // `X-SP1-TEE-Version: 1` header. Higher precedence than the versioned
+        // `X-SP1-TEE-Version: 1` or `2` header. Higher precedence than the versioned
         // rule at `99 + version` (= 100), so SDK clients land on the stub.
         // Other paths under that header (`/execute`, `/address`, `/health`)
         // do not match here and fall through to the versioned rule.
@@ -205,7 +205,7 @@ export class Sp1TeeStubStack extends cdk.Stack {
                     ),
                     cdk.aws_elasticloadbalancingv2.ListenerCondition.httpHeader(
                         "X-SP1-TEE-Version",
-                        ["1"],
+                        ["1", "2"],
                     ),
                 ],
                 priority: 30,
